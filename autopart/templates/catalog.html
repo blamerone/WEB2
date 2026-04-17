@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Шапка каталога -->
+<div class="catalog-header">
+    <div style="font-size: 12px; color: var(--gray); margin-bottom: 10px;">Главная / Каталог</div>
+    <h1 style="margin: 0; font-size: 32px;">Каталог автозапчастей</h1>
+</div>
+
+<div class="catalog-layout">
+
+    <!-- Боковая панель фильтров -->
+    <aside class="sidebar">
+        <form method="get" action="{% url 'catalog' %}">
+
+            <!-- Фильтр категорий -->
+            <div class="filter-section">
+                <h5>Категории</h5>
+                <ul class="filter-list">
+                    {% for cat in categories %}
+                    <li>
+                        <input type="checkbox" name="category" value="{{ cat.id }}"
+                               {% if cat.id in selected_categories %}checked{% endif %}>
+                        {{ cat.name }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Фильтр цены -->
+            <div class="filter-section">
+                <h5>Цена</h5>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" name="min_price" value="{{ min_price }}" placeholder="от"
+                           style="width: 50%; padding: 8px; border-radius: 15px; border: none; background: var(--blue-medium); color: white;">
+                    <input type="number" name="max_price" value="{{ max_price }}" placeholder="до"
+                           style="width: 50%; padding: 8px; border-radius: 15px; border: none; background: var(--blue-medium); color: white;">
+                </div>
+            </div>
+
+            <!-- Фильтр брендов -->
+            <div class="filter-section">
+                <h5>Производитель</h5>
+                <ul class="filter-list">
+                    {% for brand in brands %}
+                    <li>
+                        <input type="checkbox" name="brand" value="{{ brand.id }}"
+                               {% if brand.id in selected_brands %}checked{% endif %}>
+                        {{ brand.name }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Кнопки управления -->
+            <button type="submit" class="btn-orange" style="width: 100%; margin-top: 20px;">Применить</button>
+
+            <a href="{% url 'catalog' %}" style="display: block; text-align: center; color: var(--silver); margin-top: 15px; text-decoration: none; font-size: 13px;">
+                Сбросить фильтры
+            </a>
+        </form>
+    </aside>
+
+    <!-- Сетка товаров -->
+    <main style="flex-grow: 1;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            {% for product in products %}
+            <div class="card">
+                <a href="{% url 'product_detail' product.pk %}" style="text-decoration: none; color: inherit;">
+
+                    <!-- Блок с картинкой -->
+                    <div style="height: 180px; display: flex; align-items: center; justify-content: center; background: white; margin-bottom: 10px;">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        {% else %}
+                            <div style="color: #ccc;">Нет фото</div>
+                        {% endif %}
+                    </div>
+
+                    <h4>{{ product.name }}</h4>
+                    <div style="color: var(--gray); font-size: 12px; margin-bottom: 10px;">{{ product.brand.name }}</div>
+                    <div class="price" style="font-size: 22px; font-weight: 700; margin-bottom: 15px;">{{ product.price }} ₽</div>
+                </a>
+                <button class="btn-orange" style="width: 100%;">В корзину</button>
+            </div>
+            {% empty %}
+            <!-- Если товаров по таким фильтрам нет -->
+            <div style="grid-column: span 3; text-align: center; padding: 100px 0;">
+                <h2 style="color: var(--gray);">Товары не найдены</h2>
+                <p>Попробуйте выбрать другие параметры фильтрации</p>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</div>
+
+{% endblock %}

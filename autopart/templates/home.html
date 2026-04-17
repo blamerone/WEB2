@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Запчасти для любых автомобилей</h1>
+    <p>Оригинал и качественные аналоги</p>
+    <button class="btn-orange">Перейти в каталог</button>
+</section>
+
+<section class="categories">
+    <div class="category">Запчасти для ТО</div>
+    <div class="category">Шины</div>
+    <div class="category">Диски</div>
+    <div class="category">Аккумуляторы</div>
+</section>
+
+<section class="products">
+    <h2>Популярные товары</h2>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image.url }}">
+            <h3>{{ product.name }}</h3>
+            <div class="price">{{ product.price }} ₽</div>
+            <button class="btn-orange">В корзину</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>AUTOPART</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Шапка верхняя -->
+    <header class="header-main">
+        <a href="{% url 'products' %}" class="logo">A U T O P A R T</a>
+
+        <input class="search-input" placeholder="Поиск деталей...">
+
+        <div class="header-icons">
+            <a href="#" class="icon-item">🛒<br>Корзина</a>
+            <a href="#" class="icon-item">⭐<br>Избранное</a>
+            <a href="{% url 'register' %}" class="icon-item">👤<br>Профиль</a>
+        </div>
+    </header>
+
+    <!-- Синее меню -->
+    <nav class="sub-nav">
+        <a href="{% url 'catalog' %}">Каталог</a>
+        <a href="{% url 'delivery' %}">Доставка</a>
+        <a href="#">Оплата</a>
+        <a href="#">Акции</a>
+        <a href="#">Контакты</a>
+    </nav>
+
+    <!-- Контент -->
+    {% block content %}{% endblock %}
+
+    <!-- Футер -->
+    <footer style="border-top: 1px solid #eee; padding: 60px; background: var(--bg-light); display: grid; grid-template-columns: repeat(4, 1fr);">
+        <div>
+            <h5 style="color: var(--gray);">Покупателям</h5>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="{% url 'catalog' %}" style="text-decoration: none; color: black;">Каталог</a></li>
+                <li><a href="{% url 'delivery' %}" style="text-decoration: none; color: black;">Доставка</a></li>
+            </ul>
+        </div>
+        <!-- Остальные колонки аналогично -->
+    </footer>
+
+</body>
+</html>

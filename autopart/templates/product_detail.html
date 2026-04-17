@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 1100px; margin: 50px auto; padding: 0 20px;">
+    <div style="display: flex; gap: 60px; background: white; padding: 50px; border-radius: 30px; align-items: center;">
+        <div style="flex: 1;">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" style="width: 100%; border-radius: 20px;">
+            {% endif %}
+        </div>
+        <div style="flex: 1;">
+            <h1 style="font-size: 40px; margin-bottom: 20px;">{{ product.name }}</h1>
+            <p class="text-small" style="color: var(--gray); text-transform: uppercase;">Бренд: {{ product.brand.name }}</p>
+            <p style="line-height: 1.6; margin: 25px 0;">{{ product.description }}</p>
+
+            <p class="price" style="font-size: 48px; margin-bottom: 30px;">{{ product.price }} ₽</p>
+
+            <div style="display: flex; gap: 20px;">
+                <button class="btn btn-primary" style="flex: 2;">Купить сейчас</button>
+                <a href="{% url 'products' %}" class="btn btn-light" style="flex: 1;">Назад</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

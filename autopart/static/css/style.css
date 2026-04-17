@@ -1,0 +1,126 @@
+/* --- ПЕРЕМЕННЫЕ ЦВЕТОВ --- */
+:root {
+    --white: #FFFFFF;
+    --bg-light: #F6F6F6;
+    --silver: #C0C0C0;
+    --gray: #8C8C8C;
+    --orange-primary: #FF8A00;
+    --orange-dark: #EB6F02;
+    --blue-light: #255D8B;
+    --blue-medium: #114D80;
+    --blue-dark: #174368;
+    --black: #1A1A1A;
+}
+
+/* --- ОБЩИЕ ПРАВИЛА --- */
+body { font-family: 'Inter', sans-serif; margin: 0; background-color: var(--white); }
+
+/* --- ШАПКА --- */
+.header-main { padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; background: var(--white); }
+.logo { color: var(--blue-dark); font-size: 28px; font-weight: 700; text-decoration: none; letter-spacing: 2px; }
+.search-input { width: 500px; padding: 12px 20px; border-radius: 25px; border: 1px solid var(--silver); background: var(--bg-light); }
+.header-icons { display: flex; gap: 30px; }
+.icon-item { text-align: center; color: var(--blue-dark); text-decoration: none; font-size: 12px; font-weight: 600; }
+.sub-nav { background-color: var(--blue-light); padding: 12px 60px; display: flex; justify-content: center; gap: 40px; }
+.sub-nav a { color: var(--white); text-decoration: none; font-size: 14px; }
+
+/* --- КНОПКИ --- */
+.btn-orange {
+    background: linear-gradient(180deg, var(--orange-primary) 0%, var(--orange-dark) 100%);
+    color: var(--white); padding: 12px 25px; border-radius: 20px; border: none; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+}
+
+/* --- СЕТКА ТОВАРОВ (GRID) --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 товара в ряд на главной */
+    gap: 20px;
+    padding: 20px 60px;
+    align-items: stretch; /* Растягивает все карточки по высоте самой высокой */
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 товара в ряд в каталоге */
+    gap: 20px;
+}
+
+/* --- КАРТОЧКА ТОВАРА --- */
+.card {
+    background: var(--white);
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;    /* Внутренние элементы в колонку */
+    height: 100%;              /* Занимает всю высоту ячейки */
+    box-sizing: border-box;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;              /* Занимает всё пространство до кнопки */
+}
+
+.card-img-wrapper {
+    height: 200px;             /* Фиксированная высота картинки */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.card-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;       /* Картинка не искажается */
+}
+
+.card-info {
+    flex-grow: 1;              /* Заставляет блок текста расширяться */
+}
+
+.brand-name { color: var(--gray); font-size: 11px; text-transform: uppercase; margin-bottom: 5px; }
+
+.card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 10px 0;
+    min-height: 40px;          /* Минимум 2 строки под название */
+}
+
+.card .price { font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+
+/* КНОПКА ВСЕГДА ВНИЗУ */
+.card .btn-orange {
+    width: 100%;
+    margin-top: auto;          /* Выталкивает кнопку в самый низ карточки */
+}
+
+/* --- КАТАЛОГ LAYOUT --- */
+.catalog-header { background: #222; color: white; padding: 40px 60px; }
+.catalog-layout { display: flex; padding: 40px 60px; gap: 40px; align-items: flex-start; }
+.sidebar { width: 280px; flex-shrink: 0; }
+.catalog-content { flex-grow: 1; }
+.filter-section { background: var(--blue-dark); padding: 20px; color: white; margin-bottom: 2px; }
+.filter-list { list-style: none; padding: 0; margin: 0; }
+.filter-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.price-inputs input { width: 40%; padding: 8px; border-radius: 15px; border: none; background: var(--blue-medium); color: white; }
+
+/* --- ДОСТАВКА --- */
+.delivery-header { background: #222; color: white; padding: 40px 60px; }
+.delivery-method-card { background: var(--blue-medium); color: white; padding: 30px 50px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.delivery-pricing { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin: 40px 0; }
+.price-table-card { background: var(--blue-medium); color: white; padding: 40px; border-radius: 20px; }
+.payment-info-card { background: var(--orange-primary); color: white; padding: 40px; border-radius: 20px; }
+.price-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.delivery-notes { list-style: none; padding: 0; font-size: 20px; font-weight: 600; line-height: 2.5; }
+
+/* --- ФУТЕР --- */
+.footer { border-top: 1px solid #eee; padding: 60px; background: var(--bg-light); display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.footer h5 { color: var(--gray); margin-bottom: 20px; }
+.footer ul { list-style: none; padding: 0; }
+.footer a { text-decoration: none; color: black; font-size: 14px; }

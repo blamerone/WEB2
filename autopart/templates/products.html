@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- 1. СЕКЦИЯ HERO (ЧЕРНЫЙ БЛОК) -->
+<section style="background-color: var(--black); color: white; padding: 80px 60px;">
+    <h1 style="font-size: 48px; margin: 0 0 10px 0; font-weight: 700;">
+        Запчасти для любых автомобилей
+    </h1>
+    <p style="font-size: 24px; color: var(--silver); margin: 0 0 30px 0;">
+        Оригинал и качественные аналоги
+    </p>
+    <a href="{% url 'catalog' %}" class="btn-orange">Перейти в каталог</a>
+</section>
+
+<!-- 2. СЕТКА КАТЕГОРИЙ (СИНИЕ ПЛИТКИ) -->
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 40px 60px;">
+    {% for cat in categories %}
+        <a href="{% url 'catalog' %}?category={{ cat.id }}"
+           style="background: var(--blue-medium); color: white; padding: 40px 20px; text-align: center; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s;">
+            {{ cat.name }}
+        </a>
+    {% endfor %}
+</div>
+
+<!-- 3. СЕКЦИЯ ПОПУЛЯРНЫЕ ТОВАРЫ -->
+<h2 style="padding: 20px 60px 10px; font-size: 36px; font-weight: 700;">
+    Популярные товары
+</h2>
+
+<!-- Сетка популярных товаров (4 в ряд) -->
+<div class="product-grid">
+    {% for product in products %}
+    <div class="card">
+
+        <!-- Ссылка на детальную страницу товара -->
+        <a href="{% url 'product_detail' product.pk %}" class="card-link">
+
+            <!-- Обертка для картинки (фиксированная высота 200px) -->
+            <div class="card-img-wrapper">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div style="color: var(--silver); font-size: 14px;">Нет фото</div>
+                {% endif %}
+            </div>
+
+            <!-- Информационный блок (название, бренд, цена) -->
+            <div class="card-info">
+                <div class="brand-name">{{ product.brand.name }}</div>
+                <h4>{{ product.name }}</h4>
+                <div class="price">{{ product.price }} ₽</div>
+            </div>
+
+        </a>
+
+        <!-- Кнопка добавления в корзину (всегда внизу карточки) -->
+        <button class="btn-orange">Добавить в корзину</button>
+
+    </div>
+    {% endfor %}
+</div>
+
+<!-- 4. ПРЕИМУЩЕСТВА -->
+<section style="display: flex; padding: 60px; gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto;">
+    <div style="flex: 1;">
+        <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 30px;">Преимущества</h2>
+        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
+            <span>🚚</span> Быстрая доставка
+        </div>
+        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
+            <span>❤️</span> Гарантия качества
+        </div>
+        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
+            <span>👍</span> Надёжные поставщики
+        </div>
+    </div>
+    <div style="flex: 1;">
+        <!-- Картинка двигателя из макета -->
+        <img src="https://i.ibb.co/LzNfX6X/engine-parts.jpg"
+             alt="Engine" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    </div>
+</section>
+
+<!-- 5. СЕКЦИЯ О НАС (ЧЕРНЫЙ БЛОК) -->
+<section style="background-color: var(--black); color: white; padding: 80px 60px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 20px;">О нас</h2>
+        <p style="line-height: 1.8; color: var(--silver); max-width: 1000px; font-size: 16px;">
+            Интернет-магазин AUTOPART — грамотный выбор каждого автомобилиста!
+            Интернет-магазин автозапчастей, расходников, автохимии и аксессуаров.
+            AUTOPART – надежный партнер для тех, кто ценит качество и хочет быть уверенным
+            в происхождении автотоваров. Мы работаем напрямую с ведущими российскими
+            и зарубежными производителями, что позволяет предлагать лучшую цену и высокое
+            доверие брендов. Наши специалисты прекрасно разбираются во всем ассортименте
+            и готовы рассказать о любой позиции — будь то фильтр, щетки стеклоочистителя
+            или домкрат.
+        </p>
+    </div>
+</section>
+
+{% endblock %}
