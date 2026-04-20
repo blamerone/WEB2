@@ -23,6 +23,4 @@ class ProductAdmin(admin.ModelAdmin):
 class OrderAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'status', 'created_at')
     list_filter = ('status',)
-    # ОШИБКА БЫЛА ТУТ: нельзя искать просто по 'user' (это объект),
-    # нужно искать по имени пользователя: 'user__username'
     search_fields = ('user__username',)

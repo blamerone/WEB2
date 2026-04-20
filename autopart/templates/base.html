@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- Шапка верхняя -->
+
     <header class="header-main">
         <a href="{% url 'products' %}" class="logo">A U T O P A R T</a>
 
@@ -22,7 +22,7 @@
         </div>
     </header>
 
-    <!-- Синее меню -->
+
     <nav class="sub-nav">
         <a href="{% url 'catalog' %}">Каталог</a>
         <a href="{% url 'delivery' %}">Доставка</a>
@@ -31,10 +31,10 @@
         <a href="#">Контакты</a>
     </nav>
 
-    <!-- Контент -->
+
     {% block content %}{% endblock %}
 
-    <!-- Футер -->
+
     <footer style="border-top: 1px solid #eee; padding: 60px; background: var(--bg-light); display: grid; grid-template-columns: repeat(4, 1fr);">
         <div>
             <h5 style="color: var(--gray);">Покупателям</h5>
@@ -43,7 +43,6 @@
                 <li><a href="{% url 'delivery' %}" style="text-decoration: none; color: black;">Доставка</a></li>
             </ul>
         </div>
-        <!-- Остальные колонки аналогично -->
     </footer>
 
 </body>
