@@ -5,96 +5,61 @@
 
 
 <section style="background-color: var(--black); color: white; padding: 80px 60px;">
-    <h1 style="font-size: 48px; margin: 0 0 10px 0; font-weight: 700;">
-        Запчасти для любых автомобилей
-    </h1>
-    <p style="font-size: 24px; color: var(--silver); margin: 0 0 30px 0;">
-        Оригинал и качественные аналоги
-    </p>
+    <h1 style="font-size: 48px; margin: 0 0 10px 0; font-weight: 700;">Запчасти для любых автомобилей</h1>
+    <p style="font-size: 24px; color: var(--silver); margin: 0 0 30px 0;">Оригинал и качественные аналоги</p>
     <a href="{% url 'catalog' %}" class="btn-orange">Перейти в каталог</a>
 </section>
 
 
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 40px 60px;">
+<div style="background-color: var(--bg-light); padding: 40px 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
     {% for cat in categories %}
         <a href="{% url 'catalog' %}?category={{ cat.id }}"
-           style="background: var(--blue-medium); color: white; padding: 40px 20px; text-align: center; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s;">
+           style="background:var(--blue-medium); color:white; padding:35px 20px; text-align:center; border-radius:12px; text-decoration:none; font-weight:600; font-size: 14px;">
             {{ cat.name }}
         </a>
     {% endfor %}
 </div>
 
 
-<h2 style="padding: 20px 60px 10px; font-size: 36px; font-weight: 700;">
-    Популярные товары
-</h2>
+<section style="background-color: var(--black); padding: 40px 0 80px 0;">
+    <h2 style="padding: 0 60px 30px; font-size: 42px; font-weight: 700; color: white;">Популярные товары</h2>
 
 
-<div class="product-grid">
-    {% for product in products %}
-    <div class="card">
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="card">
 
+            <a href="{{ product.get_absolute_url }}" class="card-link">
+                <div class="card-img-wrapper">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div style="color: #ccc;">Нет фото</div>
+                    {% endif %}
+                </div>
 
-        <a href="{% url 'product_detail' product.pk %}" class="card-link">
+                <div class="card-info">
+                    <div class="brand-name">{{ product.brand.name }}</div>
+                    <h4 style="color: white;">{{ product.name }}</h4>
+                    <div class="price" style="color: white;">{{ product.price }} ₽</div>
+                </div>
+            </a>
 
-
-            <div class="card-img-wrapper">
-                {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                {% else %}
-                    <div style="color: var(--silver); font-size: 14px;">Нет фото</div>
-                {% endif %}
-            </div>
-
-
-            <div class="card-info">
-                <div class="brand-name">{{ product.brand.name }}</div>
-                <h4>{{ product.name }}</h4>
-                <div class="price">{{ product.price }} ₽</div>
-            </div>
-
-        </a>
-
-
-        <button class="btn-orange">Добавить в корзину</button>
-
-    </div>
-    {% endfor %}
-</div>
-
-
-<section style="display: flex; padding: 60px; gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto;">
-    <div style="flex: 1;">
-        <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 30px;">Преимущества</h2>
-        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-            <span></span> Быстрая доставка
+            <button class="btn-orange">Добавить в корзину</button>
         </div>
-        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-            <span></span> Гарантия качества
-        </div>
-        <div style="font-size: 24px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;">
-            <span></span> Надёжные поставщики
-        </div>
-    </div>
-    <div style="flex: 1;">
-        <img src="https://i.pinimg.com/736x/3a/55/c7/3a55c7afe0fba570900c9c54abb9adf5.jpg"
-             alt="Engine" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        {% endfor %}
     </div>
 </section>
 
 
-<section style="background-color: var(--black); color: white; padding: 80px 60px;">
+<section style="background-color: var(--black); color: white; padding: 80px 60px; border-top: 1px solid #333;">
     <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 20px;">О нас</h2>
+        <h2 style="font-size: 42px; margin-bottom: 25px; font-weight: 700;">О нас</h2>
         <p style="line-height: 1.8; color: var(--silver); max-width: 1000px; font-size: 16px;">
             Интернет-магазин AUTOPART — грамотный выбор каждого автомобилиста!
-            Интернет-магазин автозапчастей, расходников, автохимии и аксессуаров.
-            AUTOPART – надежный партнер для тех, кто ценит качество и хочет быть уверенным
-            в происхождении автотоваров. Мы работаем напрямую с ведущими российскими
-            и зарубежными производителями, что позволяет предлагать лучшую цену и высокое
-            доверие брендов. Наши специалисты прекрасно разбираются во всем ассортименте
-            и готовы рассказать о любой позиции — будь то фильтр, щетки стеклоочистителя
-            или домкрат.
+            Мы предлагаем широкий ассортимент запчастей, расходников, автохимии и аксессуаров.
+            Мы работаем напрямую с ведущими производителями, что позволяет предлагать
+            лучшую цену и высокое качество продукции.
         </p>
     </div>
 </section>
