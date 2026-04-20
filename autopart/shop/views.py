@@ -15,11 +15,13 @@ def product_list(request):
 
 def catalog_view(request):
     products_list = Product.available_objects.all().exclude(price__lt=1).order_by('-price')
+
     selected_categories = request.GET.getlist('category')
     if selected_categories:
         products_list = products_list.filter(category_id__in=selected_categories)
 
     avg_price = products_list.aggregate(Avg('price'))['price__avg']
+
     paginator = Paginator(products_list, 6)
     page_number = request.GET.get('page')
     try:
@@ -29,6 +31,7 @@ def catalog_view(request):
 
     categories = Category.objects.all()
     brands = Brand.objects.all()
+
     return render(request, 'catalog.html', {
         'products': page_obj,
         'categories': categories,
