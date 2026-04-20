@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="catalog-header">
+    <div style="font-size:12px; color:var(--gray); margin-bottom:10px;">Главная / Каталог / Корзина</div>
+    <h1 style="margin: 0; font-size: 32px; font-weight: 700;">Корзина</h1>
+</div>
+
+<div class="cart-layout">
+    <div class="cart-main">
+        <div class="cart-item-card" style="opacity: 0.8;">
+            <div class="cart-img-box">🏪</div>
+            <div>
+                <h3>Москва, ул. Примерная, 11</h3>
+                <p style="font-size: 12px; opacity: 0.7;">Магазин самовывоза</p>
+            </div>
+        </div>
+
+        {% for item in cart_items %}
+        <div class="cart-item-card">
+            <div class="cart-img-box">
+                {% if item.product.image %}<img src="{{ item.product.image.url }}">{% endif %}
+            </div>
+            <div class="cart-info">
+                <h4>{{ item.product.name }}</h4>
+                <p style="font-size: 12px; opacity: 0.6;">{{ item.product.brand.name }}</p>
+                <div style="font-size: 20px; font-weight: 700; margin-top:10px;">{{ item.product.price }} ₽</div>
+            </div>
+            <div class="cart-qty-control">
+                <span>{{ item.qty }} шт.</span>
+            </div>
+            <a href="{% url 'cart_remove' item.product.id %}" style="color:white; text-decoration:none; font-size:20px; margin-left:20px;">🗑️</a>
+        </div>
+        {% empty %}
+        <div style="text-align:center; padding:50px;"><h2>Корзина пуста</h2></div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-sidebar">
+        <div class="cart-summary-card">
+            <h3>Ваш заказ</h3>
+            <div class="summary-row"><span>Сумма</span> <span>{{ total_price }} ₽</span></div>
+            <div class="summary-row"><span>Скидка</span> <span>-{{ discount }} ₽</span></div>
+            <div style="background: var(--blue-medium); padding: 15px; border-radius: 10px; text-align: center; margin-top: 20px; font-weight: 700;">
+                Итого: {{ final_price }} ₽
+            </div>
+            <a href="{% url 'checkout' %}" class="btn-orange" style="width: 100%; margin-top: 15px; text-decoration: none;">Оформить заказ</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,67 +1,40 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block content %}
-
-
 <section style="background-color: var(--black); color: white; padding: 80px 60px;">
     <h1 style="font-size: 48px; margin: 0 0 10px 0; font-weight: 700;">Запчасти для любых автомобилей</h1>
     <p style="font-size: 24px; color: var(--silver); margin: 0 0 30px 0;">Оригинал и качественные аналоги</p>
     <a href="{% url 'catalog' %}" class="btn-orange">Перейти в каталог</a>
 </section>
-
-
-<div style="background-color: var(--bg-light); padding: 40px 60px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 40px 60px;">
     {% for cat in categories %}
-        <a href="{% url 'catalog' %}?category={{ cat.id }}"
-           style="background:var(--blue-medium); color:white; padding:35px 20px; text-align:center; border-radius:12px; text-decoration:none; font-weight:600; font-size: 14px;">
+        <a href="{% url 'catalog' %}?category={{ cat.id }}" style="background:var(--blue-medium); color:white; padding:40px 20px; text-align:center; border-radius:10px; text-decoration:none; font-weight:600;">
             {{ cat.name }}
         </a>
     {% endfor %}
 </div>
-
-
-<section style="background-color: var(--black); padding: 40px 0 80px 0;">
-    <h2 style="padding: 0 60px 30px; font-size: 42px; font-weight: 700; color: white;">Популярные товары</h2>
-
-
-    <div class="product-grid">
-        {% for product in products %}
-        <div class="card">
-
-            <a href="{{ product.get_absolute_url }}" class="card-link">
-                <div class="card-img-wrapper">
-                    {% if product.image %}
-                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                    {% else %}
-                        <div style="color: #ccc;">Нет фото</div>
-                    {% endif %}
-                </div>
-
-                <div class="card-info">
-                    <div class="brand-name">{{ product.brand.name }}</div>
-                    <h4 style="color: white;">{{ product.name }}</h4>
-                    <div class="price" style="color: white;">{{ product.price }} ₽</div>
-                </div>
-            </a>
-
-            <button class="btn-orange">Добавить в корзину</button>
-        </div>
-        {% endfor %}
+<h2 style="padding: 20px 60px 10px; font-size: 36px; font-weight: 700;">Популярные товары</h2>
+<div class="product-grid">
+    {% for product in products %}
+    <div class="card">
+        <a href="{{ product.get_absolute_url }}" class="card-link">
+            <div class="card-img-wrapper">
+                {% if product.image %}<img src="{{ product.image.url }}">{% endif %}
+            </div>
+            <div class="card-info">
+                <div class="brand-name">{{ product.brand.name }}</div>
+                <h4>{{ product.name }}</h4>
+                <div class="price">{{ product.price }} ₽</div>
+            </div>
+        </a>
+        <a href="{% url 'cart_add' product.id %}" class="btn-orange">Добавить в корзину</a>
     </div>
+    {% endfor %}
+</div>
+<section style="background-color: var(--black); color: white; padding: 80px 60px; margin-top: 60px;">
+    <h2 style="font-size: 42px; margin-bottom: 20px; font-weight: 700;">О нас</h2>
+    <p style="line-height: 1.6; color: var(--silver); max-width: 1000px; font-size: 16px;">
+        Интернет-магазин AUTOPART — грамотный выбор каждого автомобилиста! Мы предлагаем широкий ассортимент запчастей и аксессуаров.
+    </p>
 </section>
-
-
-<section style="background-color: var(--black); color: white; padding: 80px 60px; border-top: 1px solid #333;">
-    <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="font-size: 42px; margin-bottom: 25px; font-weight: 700;">О нас</h2>
-        <p style="line-height: 1.8; color: var(--silver); max-width: 1000px; font-size: 16px;">
-            Интернет-магазин AUTOPART — грамотный выбор каждого автомобилиста!
-            Мы предлагаем широкий ассортимент запчастей, расходников, автохимии и аксессуаров.
-            Мы работаем напрямую с ведущими производителями, что позволяет предлагать
-            лучшую цену и высокое качество продукции.
-        </p>
-    </div>
-</section>
-
 {% endblock %}

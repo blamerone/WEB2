@@ -8,20 +8,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-
     <header class="header-main">
         <a href="{% url 'products' %}" class="logo">A U T O P A R T</a>
-
         <input class="search-input" placeholder="Поиск деталей...">
-
         <div class="header-icons">
-            <a href="#" class="icon-item">🛒<br>Корзина</a>
+            <a href="{% url 'cart_detail' %}" class="icon-item">
+                🛒<br>Корзина
+                {% if request.session.cart %}<span class="cart-badge">{{ request.session.cart|length }}</span>{% endif %}
+            </a>
             <a href="#" class="icon-item">⭐<br>Избранное</a>
             <a href="{% url 'register' %}" class="icon-item">👤<br>Профиль</a>
         </div>
     </header>
-
 
     <nav class="sub-nav">
         <a href="{% url 'catalog' %}">Каталог</a>
@@ -31,19 +29,42 @@
         <a href="#">Контакты</a>
     </nav>
 
-
     {% block content %}{% endblock %}
 
-
-    <footer style="border-top: 1px solid #eee; padding: 60px; background: var(--bg-light); display: grid; grid-template-columns: repeat(4, 1fr);">
-        <div>
-            <h5 style="color: var(--gray);">Покупателям</h5>
-            <ul style="list-style: none; padding: 0;">
-                <li><a href="{% url 'catalog' %}" style="text-decoration: none; color: black;">Каталог</a></li>
-                <li><a href="{% url 'delivery' %}" style="text-decoration: none; color: black;">Доставка</a></li>
+    <footer class="footer">
+        <div class="footer-column">
+            <h5>О компании</h5>
+            <ul>
+                <li><a href="#">О компании</a></li>
+                <li><a href="#">Новости</a></li>
+                <li><a href="#">Партнёры</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h5>Покупателям</h5>
+            <ul>
+                <li><a href="{% url 'catalog' %}">Каталог</a></li>
+                <li><a href="{% url 'delivery' %}">Доставка</a></li>
+                <li><a href="#">Оплата</a></li>
+                <li><a href="#">Гарантия</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h5>Поддержка</h5>
+            <ul>
+                <li><a href="#">Контакты</a></li>
+                <li><a href="#">Возврат товара</a></li>
+                <li><a href="#">Частые вопросы</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h5>Соцсети</h5>
+            <ul>
+                <li><a href="#">ВКонтакте</a></li>
+                <li><a href="#">Telegram</a></li>
+                <li><a href="#">Дзен</a></li>
             </ul>
         </div>
     </footer>
-
 </body>
 </html>

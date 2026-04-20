@@ -1,75 +1,60 @@
 {% extends 'base.html' %}
 {% load shop_tags %}
-
 {% block content %}
 <div class="catalog-header">
-    <div style="font-size:12px; color:var(--silver); padding: 10px 60px;">
-        {% current_time_tag %} | {% welcome_user %} <!-- Теги -->
+    <div style="font-size:12px; color:var(--gray); margin-bottom:10px;">
+        {% current_time_tag %} | {% welcome_user %}
     </div>
-    <h1 style="padding: 0 60px;">Каталог автозапчастей</h1>
+    <h1>Каталог автозапчастей</h1>
 </div>
-
 <div class="catalog-layout">
     <aside class="sidebar">
-
         <form method="get" action="{% url 'catalog' %}">
-
             <div class="filter-section">
-                <h5>Категории (Фильтр upper)</h5>
-
+                <h5>Категории</h5>
                 {% get_sidebar_categories as side_cats %}
                 <ul class="filter-list">
                     {% for c in side_cats %}
                     <li>
-                        <input type="checkbox" name="category" value="{{ c.id }}"
-                               {% if c.id in selected_categories %}checked{% endif %}>
-                        {{ c.name|upper }} <!-- Фильтр upper -->
+                        <input type="checkbox" name="category" value="{{ c.id }}" {% if c.id in selected_categories %}checked{% endif %}>
+                        {{ c.name|upper }}
                     </li>
                     {% endfor %}
                 </ul>
             </div>
-
             <div class="filter-section">
-                <h5>Средняя цена (Фильтр floatformat)</h5>
+                <h5>Средняя цена</h5>
                 <p>{{ avg_price|floatformat:2 }} ₽</p>
             </div>
-
-            <button type="submit" class="btn-orange" style="width: 100%;">Применить фильтр</button>
+            <button type="submit" class="btn-orange" style="width: 100%;">Применить</button>
             <a href="{% url 'catalog' %}" style="display:block; text-align:center; margin-top:10px; color:white; text-decoration:none; font-size:12px;">Сбросить</a>
         </form>
     </aside>
-
     <main class="catalog-content">
         <div class="catalog-grid">
             {% for product in products %}
             <div class="card">
-
-                <a href="{{ product.get_absolute_url }}" style="text-decoration:none; color:inherit;">
+                <a href="{{ product.get_absolute_url }}" class="card-link">
                     <div class="card-img-wrapper">
-                        {% if product.image %}
-                            <img src="{{ product.image.url }}">
-                        {% endif %}
+                        {% if product.image %}<img src="{{ product.image.url }}">{% endif %}
                     </div>
-                    <h4>{{ product.name }}</h4>
-                    <div class="price">{{ product.price }} ₽</div>
+                    <div class="card-info">
+                        <div class="brand-name">{{ product.brand.name }}</div>
+                        <h4>{{ product.name }}</h4>
+                        <div class="price">{{ product.price }} ₽</div>
+                    </div>
                 </a>
-                <button class="btn-orange">В корзину</button>
+                <a href="{% url 'cart_add' product.id %}" class="btn-orange">Добавить в корзину</a>
             </div>
-            {% empty %}
-                <p style="grid-column: span 3; text-align:center; padding:50px;">Товары не найдены</p>
             {% endfor %}
         </div>
-
-
         <div style="margin-top: 40px; text-align: center;">
             {% if products.has_previous %}
-                <a href="?page={{ products.previous_page_number }}{% for cat in selected_categories %}&category={{ cat }}{% endfor %}" class="btn-orange">Назад</a>
+            <a href="?page={{ products.previous_page_number }}" class="btn-orange">Назад</a>
             {% endif %}
-
             <span style="margin: 0 20px;">Страница {{ products.number }} из {{ products.paginator.num_pages }}</span>
-
             {% if products.has_next %}
-                <a href="?page={{ products.next_page_number }}{% for cat in selected_categories %}&category={{ cat }}{% endfor %}" class="btn-orange">Вперед</a>
+            <a href="?page={{ products.next_page_number }}" class="btn-orange">Вперед</a>
             {% endif %}
         </div>
     </main>
